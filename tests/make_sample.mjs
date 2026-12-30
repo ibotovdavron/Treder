@@ -1,0 +1,5 @@
+// namuna.bin: ochiq (MIT) sinov demosidan, ism va steamid larsiz
+import fs from "node:fs"; import zlib from "node:zlib"; import { parse } from "./demo.mjs"; import { pack } from "../js/analyze.js";
+const g = pack(parse(process.argv[2], 16), { id: "namuna" }); g.players = g.players.map((_, i) => ({ id: "namuna-" + i, name: ["Sherzod", "Kamol", "Lochin", "Burgut", "Temur", "Oybek", "Jasur", "Yo'lbars", "Anvar", "Sardor"][i] }));
+const { t, xy, who, hp, ...m } = g; m.count = t.length; m.sample = true; m.file = "Namuna"; const j = Buffer.from(JSON.stringify(m)), pad = (b) => Buffer.concat([b, Buffer.alloc((4 - b.length % 4) % 4)]), len = Buffer.alloc(4); len.writeUInt32LE(j.length); const bin = (a) => pad(Buffer.from(a.buffer, a.byteOffset, a.byteLength));
+fs.writeFileSync(new URL("../namuna.bin", import.meta.url), zlib.gzipSync(Buffer.concat([len, pad(j), bin(t), bin(xy), bin(who), bin(hp)]), { level: 9 })); console.log("qatorlar", t.length, "hajm", fs.statSync(new URL("../namuna.bin", import.meta.url)).size);
