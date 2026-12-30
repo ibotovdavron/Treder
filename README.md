@@ -4,7 +4,7 @@ CS2 demosi yoki o'yin videosidan momentlarni topib, shablonli montaj qiladigan b
 
 - `js/analyze.js` - raundlar, statistika, ace, clutch va boshqa momentlar
 - `js/scene.js` - o'yin sxemasi. Xarita o'yinchilar yurgan yo'llardan chiziladi
-- `js/montage.js` - 8 shablon, killarni musiqa zarbiga moslash
+- `js/montage.js` - 12 shablon, killarni musiqa zarbiga moslash
 - `js/music.js` - 4 ta o'z ritmimiz, foydalanuvchi qo'shig'ining ritmini aniqlash
 - `js/video.js` - video o'qish, qizil ramkadagi killarni topish, MP4 yig'ish
 - `vendor/demo_wasm*` - demo o'qigich, manbasi `manba/demo-wasm` da

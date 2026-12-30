@@ -56,6 +56,11 @@ export function drawScene(ctx, W, H, g, tick, cam, th = BOARD, o = {}) {
   }
   ctx.globalAlpha = 1;
 }
+/** Issiqlik xaritasi: kill va o'lim joylari. pts: [[x, y], ...] */
+export function heat(ctx, W, H, g, pts, rgb, th = BOARD) {
+  const im = mapImage(g, th), z = Math.min(W / im.w, H / im.h) * .98, ox = W / 2 - im.cx * z, oy = H / 2 + im.cy * z; ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H); ctx.imageSmoothingQuality = "high"; ctx.drawImage(im.cv, im.x0 * z + ox, oy - im.y1 * z, im.cv.width / im.k * z, im.cv.height / im.k * z);
+  const R = 230 * z; for (const [x, y] of pts) { const a = x * z + ox, b = oy - y * z, q = ctx.createRadialGradient(a, b, 0, a, b, R); q.addColorStop(0, `rgba(${rgb},.5)`); q.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = q; ctx.fillRect(a - R, b - R, R * 2, R * 2); } ctx.fillStyle = `rgb(${rgb})`; for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x * z + ox, oy - y * z, W / 170, 0, TAU); ctx.fill(); }
+}
 export function label(ctx, s, x, y, px, th, col) { ctx.font = `600 ${px}px ${th.font}, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round"; ctx.strokeStyle = th.bg; ctx.lineWidth = px * .22; ctx.strokeText(s, x, y); ctx.fillStyle = col; ctx.fillText(s, x, y); }
 export function lower(ev, t) { let a = 0, b = ev.length; while (a < b) { const c = (a + b) >> 1; if (ev[c].t < t) a = c + 1; else b = c; } return a; }
 /** O'yinchini kuzatadigan silliq kamera: yaqin atrofdagi qurbonni ham kadrga oladi. */
